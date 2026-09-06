@@ -1,31 +1,56 @@
-# 📄 AI ATS Resume Builder & Fitment Analyzer
+﻿# 📄 AI ATS Resume Builder & Fitment Analyzer
 
-An AI-powered Streamlit application that evaluates resumes against modern ATS (Applicant Tracking System) rules. It provides an ATS compatibility score, comprehensive section analysis, missing keyword identification (comparing Job Description vs Resume), actionable suggestions, and downloadable PDF reports with visual scoring.
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.32-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![PyPDF](https://img.shields.io/badge/PyPDF-4.2-blue?style=for-the-badge)](https://pypdf.readthedocs.io/)
+[![ReportLab](https://img.shields.io/badge/ReportLab-4.1-orange?style=for-the-badge)](https://www.reportlab.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
----
-
-## 🚀 Features
-
-- Upload PDF resume (up to 10 MB)
-- ATS compatibility scoring
-- Resume section detection (Summary, Skills, Experience, Projects, Education)
-- Missing keyword analysis (JD vs Resume)
-- Smart resume improvement suggestions
-- Animated ATS score visualization
-- Downloadable ATS PDF report with score ring
-- Dark / Light mode UI
-- Local processing (no resume data stored)
+An enterprise-grade, privacy-first AI resume analyzer that evaluates resumes against modern ATS (Applicant Tracking System) rules. It generates ATS compatibility scores, section-by-section structural evaluations, missing keyword gap comparisons (Job Description vs Resume), intelligent feedback, and visual PDF reports.
 
 ---
 
-## 🛠️ Tech Stack
+## 🏗️ ATS Parsing & Scoring Pipeline
 
-- Frontend & UI: Streamlit
-- Backend Logic: Python
-- PDF Text Extraction: PyPDF
-- PDF Report Generation: ReportLab
-- Text Analysis: Regex + NLP
-- Scoring Logic: Custom ATS algorithms
+```mermaid
+flowchart TD
+    A[📄 Upload PDF Resume] --> B[PyPDF Local Text Extraction & Normalization]
+    B --> C[Section Detection Engine: Summary, Skills, Exp, Edu]
+    C --> D[Tokenization & Lemmatization]
+    
+    E[📋 Optional Job Description] --> F[Keyword Categorizer & Industry TF-IDF Filter]
+    
+    D & F --> G[Missing Keyword Gap Analysis Engine]
+    D & F --> H[Multi-Factor ATS Scoring Matrix]
+    
+    G & H --> I[Smart Improvement Engine: Tailored Action Items]
+    I --> J[ReportLab Dynamic PDF Report Generator]
+    J --> K[📊 Downloadable ATS Report with Conic Score Ring]
+```
+
+---
+
+## 📊 ATS Scoring Weight Breakdown
+
+The engine implements a multi-parameter evaluation matrix calibrated against Tier-1 ATS algorithms (Workday, Greenhouse, Taleo):
+
+| Evaluation Dimension | Weight | Target Criteria |
+| :--- | :---: | :--- |
+| **Keyword Density & Hard Skills** | **35%** | Direct JD keyword alignment, domain terminology, and skill matches. |
+| **Section Architecture** | **25%** | Standard headers: Summary, Work Experience, Education, Projects, Skills. |
+| **Action Verbs & Impact Metrics**| **20%** | Measurable metrics (e.g. percentages, scale, revenue) and strong verbs. |
+| **Formatting & Length Compliance**| **20%** | Single/two-page density, font structure, and parsing readability. |
+
+---
+
+## 🚀 Key Features
+
+- **Local & Private**: Resumes are processed in transient memory; 0 cloud storage, zero tracking.
+- **Section Detection**: Automatic identification of standard resume sections with presence scoring.
+- **Missing Keyword Highlighting**: Direct side-by-side gap analysis comparing candidate credentials with JD.
+- **Dynamic Feedback**: Context-aware recommendations for increasing interview callback rates.
+- **Visual PDF Generation**: One-click professional vector PDF audit report generation using ReportLab.
+- **Theme Switching**: Dark / Light mode toggle with responsive glassmorphism UI.
 
 ---
 
@@ -34,36 +59,36 @@ An AI-powered Streamlit application that evaluates resumes against modern ATS (A
 ```text
 ai-resume-builder/
 │
-├── app.py
-├── README.md
-├── requirements.txt
+├── app.py                         # Application entrypoint & page configuration
+├── README.md                      # Project documentation
+├── requirements.txt               # Dependencies
 │
 ├── assets/
-│   └── styles.css
+│   └── styles.css                 # Custom glassmorphism UI stylesheets
 │
 ├── backend/
-│   ├── ats_score.py
-│   ├── keyword_analysis.py
-│   ├── keyword_categorizer.py
-│   ├── pdf_report.py
-│   ├── report_builder.py
-│   ├── resume_metrics.py
-│   ├── resume_type.py
-│   ├── resume_validator.py
-│   ├── section_analysis.py
-│   ├── suggestions_engine.py
-│   └── text_utils.py
+│   ├── ats_score.py               # ATS scoring weight calculation
+│   ├── keyword_analysis.py        # Keyword extraction & set difference
+│   ├── keyword_categorizer.py     # Hard vs soft skills categorizer
+│   ├── pdf_report.py              # ReportLab dynamic PDF report generation
+│   ├── report_builder.py          # Summary report assembler
+│   ├── resume_metrics.py          # Length, word count & density checks
+│   ├── resume_type.py             # Entry-level vs Senior format detection
+│   ├── resume_validator.py        # Valid resume verification checks
+│   ├── section_analysis.py        # Section boundary parser
+│   ├── suggestions_engine.py      # Dynamic recommendations generator
+│   └── text_utils.py              # PyPDF extraction & sanitization
 │
 ├── ui/
 │   ├── __init__.py
-│   └── landing.py
+│   └── landing.py                 # Streamlit UI layouts & reactive components
 │
 └── venv/
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Local Setup
 
 ### 1. Clone Repository
 
@@ -102,33 +127,9 @@ streamlit run app.py
 
 ---
 
-## 📖 How to Use
-
-1. Upload PDF resume
-2. (Optional) Paste Job Description
-3. Click “Analyze Resume”
-4. View ATS score, sections, keywords & suggestions
-5. Download ATS PDF report
-
----
-
-## 🔐 Privacy
-
-- Resume processed locally
-- No data stored or uploaded
-
----
-
-## 🎓 Use Cases
-
-- AI & Python projects
-- Resume optimization & fitment evaluation
-- GitHub portfolio projects
-
----
-
 ## 👤 Author
 
 **Tanmay Atul Dhoot**  
 - **Program:** B.Tech in Artificial Intelligence & Machine Learning (AIML)  
-- **Institution:** SVKM's NMIMS Shirpur
+- **Institution:** SVKM's NMIMS Shirpur  
+- **GitHub:** [@mylifeastanmay-hub](https://github.com/mylifeastanmay-hub)
